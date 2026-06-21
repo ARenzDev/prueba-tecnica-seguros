@@ -1,0 +1,39 @@
+### Variables
+@host = http://localhost:8080
+@apiKey = 123456
+
+### 1. Listar TODAS las pólizas
+GET {{host}}/polizas
+x-api-key: {{apiKey}}
+
+### 2. Listar solo las pólizas INDIVIDUALES
+GET {{host}}/polizas?tipo=INDIVIDUAL
+x-api-key: {{apiKey}}
+
+### 3. Listar los riesgos de la póliza COLECTIVA (ID 2)
+GET {{host}}/polizas/2/riesgos
+x-api-key: {{apiKey}}
+
+### 4. Renovar póliza INDIVIDUAL activa (ID 1)
+# Incrementará el canon por IPC y generará un evento en el log del CORE
+POST {{host}}/polizas/1/renovar
+x-api-key: {{apiKey}}
+
+### 5. Cancelar un riesgo de la póliza COLECTIVA (ID 2, Riesgo ID 3)
+POST {{host}}/riesgos/3/cancelar
+x-api-key: {{apiKey}}
+
+### 6. Agregar un nuevo riesgo a la póliza COLECTIVA (ID 2)
+POST {{host}}/polizas/2/riesgos
+x-api-key: {{apiKey}}
+Content-Type: application/json
+
+{
+    "descripcion": "Apartamento 405 - Torre B",
+    "arrendatario": "Nuevo Cliente",
+    "arrendador": "Inmobiliaria ABC",
+    "canonMensual": 2500000
+}
+
+### 7. Probar error de seguridad (Falta el API KEY)
+GET {{host}}/polizas
